@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jus/Documents/Submission Akhir/Membangun model/mlruns/302246934547003285/69b67c53376d4ae7bc13eac56f121996/artifacts
+end_time: 1780311299868
+entry_point_name: ''
+experiment_id: '302246934547003285'
+lifecycle_stage: active
+run_id: 69b67c53376d4ae7bc13eac56f121996
+run_name: SVM_Basic
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1780311288793
+status: 3
+tags: []
+user_id: jus

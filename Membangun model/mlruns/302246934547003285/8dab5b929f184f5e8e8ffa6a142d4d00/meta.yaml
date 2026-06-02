@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jus/Documents/Submission Akhir/Membangun model/mlruns/302246934547003285/8dab5b929f184f5e8e8ffa6a142d4d00/artifacts
+end_time: 1780311288792
+entry_point_name: ''
+experiment_id: '302246934547003285'
+lifecycle_stage: active
+run_id: 8dab5b929f184f5e8e8ffa6a142d4d00
+run_name: RandomForest_Basic
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1780311285132
+status: 3
+tags: []
+user_id: jus

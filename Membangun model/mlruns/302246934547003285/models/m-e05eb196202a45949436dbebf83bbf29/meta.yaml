@@ -1,0 +1,10 @@
+artifact_location: file:///Users/jus/Documents/Submission Akhir/Membangun model/mlruns/302246934547003285/models/m-e05eb196202a45949436dbebf83bbf29/artifacts
+creation_timestamp: 1780311299946
+experiment_id: '302246934547003285'
+last_updated_timestamp: 1780311301875
+model_id: m-e05eb196202a45949436dbebf83bbf29
+model_type: null
+name: model
+source_run_id: d0a80bf620b7480a9d4f607d6e4a1e04
+status: 2
+status_message: null

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jus/Documents/Submission Akhir/Membangun model/mlruns/302246934547003285/d0a80bf620b7480a9d4f607d6e4a1e04/artifacts
+end_time: 1780311302117
+entry_point_name: ''
+experiment_id: '302246934547003285'
+lifecycle_stage: active
+run_id: d0a80bf620b7480a9d4f607d6e4a1e04
+run_name: NaiveBayes_Basic
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1780311299869
+status: 3
+tags: []
+user_id: jus

@@ -1,23 +1,17 @@
 import os
 import sys
-import pandas as pd
-import numpy as np
 import mlflow
 import mlflow.sklearn
-import dagshub
 
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from sklearn.naive_bayes import GaussianNB
-from sklearn.metrics import (accuracy_score, precision_score,
-                             recall_score, f1_score, confusion_matrix)
 
 # Tambahkan path automate preprocessing (path absolut)
-PREPROCESSING_PATH = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), '..', 'Eksperimen_SML_Juanda Harefa', 'preprocessing')
-)
+PREPROCESSING_PATH = "Documents/Submission Akhir/Eksperimen_SML_Juanda Harefa/preprocessing"
+
 sys.path.insert(0, PREPROCESSING_PATH)
 
 # Import dengan nama file yang benar
@@ -31,24 +25,14 @@ _spec.loader.exec_module(_mod)
 run_preprocessing = _mod.run_preprocessing
 
 # ============================================================
-# SETUP DAGSHUB + MLFLOW
+# SETUP MLflow - LOKAL (Basic: tidak menggunakan DagsHub)
 # ============================================================
-dagshub.init(
-    repo_owner="aadnauj",
-    repo_name="Eksperimen_SML_Juanda-Harefa",
-    mlflow=True
-)
-
-MLFLOW_TRACKING_URI = "https://dagshub.com/aadnauj/Eksperimen_SML_Juanda-Harefa.mlflow"
-os.environ["MLFLOW_TRACKING_USERNAME"] = "aadnauj"
-os.environ["MLFLOW_TRACKING_PASSWORD"] = "c90af6e65e78f47beb8645616ea78a165e6ff3d2"
-
-mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+mlflow.set_tracking_uri("file:///Users/jus/Documents/Submission Akhir/Membangun model/mlruns")
 mlflow.set_experiment("Churn_Modelling_Basic")
 
 print("=" * 55)
 print("  MODELLING.PY - Basic Level")
-print("  MLflow → DagsHub")
+print("  MLflow → Lokal (mlruns/)")
 print("=" * 55)
 
 # ============================================================
@@ -76,35 +60,22 @@ models = {
 # ============================================================
 # TRAINING + AUTOLOG MLflow
 # ============================================================
+# Basic level: hanya menggunakan autolog, TANPA manual log metrics
 mlflow.sklearn.autolog(log_input_examples=True, log_model_signatures=True)
 
 for run_name, model in models.items():
     with mlflow.start_run(run_name=run_name):
 
-        # Training
+        # Training - autolog akan otomatis mencatat params, metrics, dan model
         model.fit(X_train, y_train)
 
-        # Prediksi
-        y_pred = model.predict(X_test)
-
-        # Metrik
-        acc       = accuracy_score(y_test, y_pred)
-        precision = precision_score(y_test, y_pred, zero_division=0)
-        recall    = recall_score(y_test, y_pred, zero_division=0)
-        f1        = f1_score(y_test, y_pred, zero_division=0)
-
-        # Log metrik manual
-        mlflow.log_metric("accuracy",  acc)
-        mlflow.log_metric("precision", precision)
-        mlflow.log_metric("recall",    recall)
-        mlflow.log_metric("f1_score",  f1)
-
-        # Log tag
+        # Log tag tambahan
         mlflow.set_tag("model_type", type(model).__name__)
         mlflow.set_tag("level",      "basic")
 
-        print(f"[{run_name}] Acc={acc:.4f} | Prec={precision:.4f} | Rec={recall:.4f} | F1={f1:.4f}")
+        print(f"[{run_name}] ✅ Run selesai - metrics dicatat otomatis oleh autolog")
 
 print()
-print("✅ modelling.py selesai! Cek DagsHub → Experiments")
-print(f"   {MLFLOW_TRACKING_URI}")
+print("✅ modelling.py selesai! Cek MLflow UI dengan perintah:")
+print("   mlflow ui")
+print("   Buka: http://localhost:5000")

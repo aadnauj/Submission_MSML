@@ -1,0 +1,9 @@
+artifact_location: file:///Users/jus/Documents/Submission Akhir/Membangun model/mlruns/302246934547003285
+creation_time: 1780311272718
+effective_trace_archival_retention: null
+experiment_id: '302246934547003285'
+last_update_time: 1780311272718
+lifecycle_stage: active
+name: Churn_Modelling_Basic
+trace_location: null
+workspace: default
